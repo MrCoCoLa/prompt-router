@@ -1,0 +1,70 @@
+server:
+  host: "127.0.0.1"
+  port: 8080
+  log_level: "info"
+
+local:
+  base_url: "http://localhost:11434/v1"
+  model: "qwen2.5-coder:7b"
+  api_key: "ollama"
+  timeout_seconds: 20.0
+
+cloud:
+  base_url: "https://api.openai.com/v1"
+  model: "gpt-4o"
+  # Set CLOUD_API_KEY (or OPENAI_API_KEY) in .env instead of hardcoding secrets here.
+  timeout_seconds: 90.0
+  estimated_cost_per_1m_input_tokens: 2.50
+  estimated_cost_per_1m_output_tokens: 10.00
+
+routing:
+  auto_model_names:
+    - "auto"
+    - "prompt-router/auto"
+    - "router-auto"
+  route_unknown_models_as_auto: true
+  max_local_tokens: 3000
+  max_code_lines: 60
+  max_code_chars: 2500
+  fallback_to_cloud: true
+  complex_keywords:
+    # Russian complexity signals (stem prefixes match inflections naturally)
+    - "архитектур"
+    - "рефакторинг"
+    - "найди баг"
+    - "найти баг"
+    - "поиск бага"
+    - "исправь баг"
+    - "отладка"
+    - "спроектир"
+    - "проектирован"
+    - "оптимизир"
+    - "оптимизац"
+    - "безопасност"
+    - "уязвимост"
+    - "аудит кода"
+    - "ревью кода"
+    - "миграц"
+    - "многопоточ"
+    - "асинхрон"
+    - "гонка данных"
+    - "дедлок"
+    # English complexity signals
+    - "architecture"
+    - "architectural"
+    - "refactor"
+    - "find bug"
+    - "find the bug"
+    - "root cause"
+    - "debug"
+    - "system design"
+    - "design pattern"
+    - "security audit"
+    - "vulnerability"
+    - "race condition"
+    - "deadlock"
+    - "memory leak"
+    - "performance bottleneck"
+    - "code review"
+    - "migrate"
+    - "distributed"
